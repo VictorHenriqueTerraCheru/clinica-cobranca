@@ -64,7 +64,11 @@ Explorado em 06/12/2026. Não tem curso de RabbitMQ; o guia + o projeto continua
 - `docs/etapas/NN-tema.md` continua, agora um por **fase** do plano novo, escrito pelo Victor ao fechar a fase.
 - “Fase” agora = as 13 fases de `docs/estudo/fases.md` (etapas 0–3 → Fase 1; etapas 4–5 → Fase 2; Kafka → Fase 9).
 
+- Repositório publicado: https://github.com/VictorHenriqueTerraCheru/clinica-cobranca (público, branch `main`).
+  Antes do push, os arquivos versionados ficaram sem menção a empresas, assuntos profissionais pessoais, projetos do trabalho
+  e links pessoais (regra “Privacidade” no `CLAUDE.md`; links pessoais em `docs/estudo/links.local.md`, não versionado).
+- ADRs: escritos no fechamento da fase que implementa cada decisão (lista no “Concluída quando” das Fases 1, 2 e 9).
+
 **Próximos passos**
-1. Aprovar (ou corrigir) o design, agora sabendo que o Victor implementa.
-2. Decidir nome/visibilidade do repositório e criar o git.
-3. `/fase 1`: checagem de pré-requisitos e Etapa 0 (esqueleto: solução .NET 10 + compose com RabbitMQ, Postgres e Mailpit).
+1. Victor lê o design e traz as dúvidas; depois aprova (ou corrige), agora sabendo que ele implementa.
+2. `/fase 1`: checagem de pré-requisitos e Etapa 0 (esqueleto: solução .NET 10 + compose com RabbitMQ, Postgres e Mailpit).

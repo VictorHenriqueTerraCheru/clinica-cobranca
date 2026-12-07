@@ -27,4 +27,5 @@ Modelo:
 - Experimento de falha: n/a.
 - Banca: n/a.
 - Pronto para marcar no painel: nenhum.
-- Próximo passo: aprovar o design e criar o repositório git; depois `/fase 1` (checagem de pré-requisitos b1, b3, b9, b10, b11, b12, b18, p6) e o primeiro entregável: `docker-compose` com RabbitMQ (painel em `localhost:15672`) e Postgres (Etapa 0).
+- Repositório: criado e publicado em https://github.com/VictorHenriqueTerraCheru/clinica-cobranca (público), com os arquivos limpos de dados pessoais e do trabalho antes do push.
+- Próximo passo: Victor lê o design e traz as dúvidas antes de aprovar; depois `/fase 1` (checagem de pré-requisitos b1, b3, b9, b10, b11, b12, b18, p6) e o primeiro entregável: `docker-compose` com RabbitMQ (painel em `localhost:15672`) e Postgres (Etapa 0).

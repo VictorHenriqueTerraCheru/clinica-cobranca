@@ -51,7 +51,7 @@ Este repositório é o laboratório de estudo do Victor para chegar a backend .N
 - **`docs/etapas/`:** ao fechar cada fase, o Victor escreve `docs/etapas/NN-tema.md` (o que foi feito, por quê, o que daria errado de outro jeito, 3 a 5 perguntas de entrevista respondidas por ele); você revisa.
 
 ### Privacidade (repositório público, decidido pelo Victor em 2026-12-07)
-- Nenhum arquivo versionado cita empresa (empregador, cliente ou vaga), busca de emprego, CV ou projeto interno do trabalho. Ao usar exemplo do trabalho, escreva genérico (“um projeto do trabalho”, “um sistema de identidade compartilhado”); números e lições podem ficar, sem o nome do sistema.
+- Nenhum arquivo versionado cita empresa (empregador, cliente ou vaga), assuntos profissionais pessoais, CV ou projeto interno do trabalho. Ao usar exemplo do trabalho, escreva genérico (“um projeto do trabalho”, “um sistema de identidade compartilhado”); números e lições podem ficar, sem o nome do sistema.
 - Nada pessoal em arquivo versionado: links pessoais (artifacts do claude.ai, painéis), caminhos locais (`~/...`), assinaturas, dados de contato.
 - Links e anotações pessoais ficam em `docs/estudo/*.local.md` (ignorado pelo git). Os links do painel e do guia estão em `docs/estudo/links.local.md`.
 - Antes de cada commit, confira o diff contra estas regras.
