@@ -1,0 +1,14 @@
+# .NET build
+bin/
+obj/
+*.user
+
+# Segredos e config local
+.env
+.claude/settings.local.json
+
+# macOS
+.DS_Store
+
+# Arquivos pessoais locais (links, anotações)
+docs/estudo/*.local.md

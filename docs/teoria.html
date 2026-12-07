@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mensageria na clínica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: guia para iniciante, frases curtas, uma palavra nova por vez
+   IDEA mapa de metrô + cozinha de restaurante: cada parte é uma linha colorida, cada capítulo uma estação
+   PICTURE no topo, o trilho de comandas funcionando (garçom -> fila -> cozinheiro), que dá pra desligar e ver acumular
+   COLOUR branco (noite #0e1116), tinta preta; azul, âmbar, vermelho e verde marcam as quatro partes
+   TYPE Figtree 800 títulos + Figtree texto
+   LAYOUT título no topo, demo em três colunas; cada capítulo: frase-resumo, cozinha | sistema lado a lado, depois a clínica */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#e8ebf0);--mut:light-dark(#555d68,#9aa3af);--soft:light-dark(#f2f4f7,#171c23);--line:light-dark(#d5dae1,#2b323c);--blue:light-dark(#0a5cff,#5b93ff);--amber:light-dark(#c98a00,#ffb400);--green:light-dark(#00a05a,#2fc27c);--red:light-dark(#e6261f,#ff5a52);--cena:light-dark(#fff6e0,#2a2312)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.w{max-width:1100px;margin:0 auto}
+.t{max-width:740px}
+h1{font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:880px}
+h2{font-weight:800;font-size:clamp(25px,3.2vw,34px);line-height:1.12;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 8px}
+p{margin:0 0 14px}
+ul{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px}
+a{color:var(--blue)}
+.lead{font-size:19px;max-width:760px;margin:0}
+.note{color:var(--mut);font-size:14.5px}
+.tag{display:inline-block;font-size:14px;font-weight:800;padding:3px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);margin-bottom:10px}
+.one{font-size:20px;font-weight:600;max-width:780px;border-left:5px solid var(--pc,var(--blue));padding:2px 0 2px 16px;margin:0 0 22px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 36px;align-items:start;margin-bottom:18px}
+.cena{background:var(--cena);border-radius:12px;padding:18px 20px}
+.cena h3::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--amber);margin-right:8px}
+.sis h3::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--blue);margin-right:8px}
+.clin{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:18px}
+.clin h3{color:var(--green)}
+.words{font-size:15px;color:var(--mut);margin:0}
+.words b{display:inline-block;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 8px;margin:2px 2px}
+.box{border:2px solid var(--blue);border-radius:12px;padding:16px 20px;margin:18px 0;max-width:780px}
+.box h3{color:var(--blue)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+p code,li code,td code{background:var(--soft);padding:1px 5px;border-radius:4px}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 16px}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.part{color:#fff;padding-block:clamp(26px,3.5vw,44px)}
+.part h2{margin:0;color:#fff}
+.part p{margin:6px 0 0;font-size:18px;max-width:720px;color:#fff}
+.part .tag{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4);color:#fff}
+.p1{background:#0a5cff}.p2{background:#9a6a00}.p3{background:#c41d17}.p4{background:#00804a}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
+.nav a{text-decoration:none;color:var(--ink)}
+.nav a:hover{color:var(--blue)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.dg{overflow-x:auto;margin:18px 0}
+.dg svg{display:block;width:100%;height:auto;min-width:640px}
+figure{margin:0}
+figcaption{color:var(--mut);font-size:14.5px;margin-top:8px;max-width:760px}
+svg text{font:13px Figtree,sans-serif;fill:currentColor;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .b{font-weight:800;font-size:14px}
+svg .s{fill:var(--mut)}
+.bx{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+.qc{fill:var(--bg);stroke:currentColor;stroke-width:1.5}
+.tr{fill:none;stroke:var(--line);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.ar{fill:none;stroke:currentColor;stroke-width:1.6}
+.ack{font-weight:800;fill:var(--green);opacity:0;transition:opacity .3s}
+.ack.on{opacity:1}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:stretch;margin-top:26px}
+.node,.trail{border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.node{background:var(--soft);border:2px solid var(--ink)}
+.trail{background:var(--cena);border:2px dashed var(--amber)}
+.node b,.trail b{font-size:19px;font-weight:800;line-height:1.2}
+.who{color:var(--mut);font-size:15px;margin-bottom:6px}
+.dq{display:flex;flex-wrap:wrap;gap:6px;min-height:76px;align-content:flex-start}
+.dw{font-weight:600;min-height:52px}
+.flow{display:none}
+button.go{font:800 16px Figtree,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:11px 16px;min-height:46px;cursor:pointer}
+button.go:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+label.ck{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px;cursor:pointer}
+label.ck input{width:20px;height:20px;accent-color:var(--green)}
+.dlog{margin-top:14px;font-size:16.5px;min-height:3.2em;max-width:860px}
+.chip{display:inline-block;font:600 13.5px ui-monospace,Menlo,monospace;padding:5px 9px;border-radius:6px;background:var(--blue);color:#fff}
+.chip.re{background:var(--amber);color:#111}
+.chip.new{animation:pop .35s ease-out}
+@keyframes pop{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800;border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{font:600 14px Figtree,sans-serif;padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:42px}
+.pill:hover{border-color:var(--blue)}
+input[type=text]{font:16px ui-monospace,Menlo,monospace;padding:10px 12px;border-radius:8px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);width:min(100%,340px);min-height:44px}
+select{font:16px Figtree,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);min-height:44px}
+tr.hit td{background:color-mix(in srgb,var(--green) 16%,transparent)}
+.res{font-weight:600;margin-top:12px}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.lane{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:96px}
+.lane h4{margin:0 0 8px;font-size:14px}
+.lane .chip{margin:0 6px 6px 0}
+#qDone .chip{background:var(--green)}
+#qLost .chip{background:var(--red)}
+.none{color:var(--mut);font-size:14px}
+.msg{margin-top:12px;min-height:3em;font-size:16px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:800;cursor:pointer;font-size:17px;min-height:28px}
+details p{margin:10px 0 0}
+.quiz{margin-top:8px;max-width:820px}
+.quiz h3{margin-top:8px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px 36px}
+.ctl{display:flex;flex-direction:column;gap:12px}
+.leg{list-style:none;padding:0;margin:0;font-size:14.5px;display:grid;gap:4px}
+.leg i,#log i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;flex:none;transform:translateY(1px)}
+#log{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-height:160px}
+#log li{display:flex;align-items:baseline;font-size:16px}
+.gl td:first-child{font-weight:800;white-space:nowrap}
+@media(max-width:820px){.demo{grid-template-columns:minmax(0,1fr)}.split,.hero-grid{grid-template-columns:minmax(0,1fr)}.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:800;font-size:13px;color:var(--mut)}.gl td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ack{transition:none}.chip.new{animation:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="w">
+<h1>Mensageria do zero: do recado ao sistema da clínica</h1>
+<p class="lead">Guia para quem nunca mexeu com fila. Cada capítulo conta uma cena de restaurante, mostra a mesma ideia no sistema e depois no nosso projeto. As palavras técnicas aparecem uma de cada vez, e todas estão no <a href="#glossario">glossário</a> do final.</p>
+
+<div class="demo" aria-label="Demonstração: garçom, trilho de comandas e cozinheiro">
+<div class="node">
+<b>Consultas.Api</b><span class="who">o garçom</span>
+<button class="go" id="dAdd">Finalizar uma consulta</button>
+<span class="note">Também finaliza uma sozinha a cada poucos segundos.</span>
+</div>
+<div class="trail">
+<b>Fila no RabbitMQ</b><span class="who">o trilho de comandas</span>
+<div class="dq" id="dq"></div>
+<span class="note" id="dqn"></span>
+</div>
+<div class="node">
+<b>Cobranca.Worker</b><span class="who">o cozinheiro</span>
+<label class="ck"><input type="checkbox" id="dOn" checked> Ligado</label>
+<div class="dw" id="dw">esperando trabalho</div>
+</div>
+</div>
+<p class="dlog" id="dlog" aria-live="polite">Desmarque “Ligado” e veja: as consultas finalizadas continuam chegando e ficam esperando na fila. Nada se perde. Ligue de novo e a fila esvazia.</p>
+</div>
+</header>
+
+<nav class="nav scroll" aria-label="Partes">
+<a href="#parte1">O básico</a><a href="#parte2">Organizando as mensagens</a><a href="#parte3">Quando dá errado</a><a href="#parte4">Juntando tudo</a><a href="#glossario">Glossário</a><a href="#entrevista">Entrevista</a>
+</nav>
+
+<!-- ===================== PARTE 1 ===================== -->
+<section class="band part p1" id="parte1"><div class="w"><span class="tag">Parte 1</span><h2>O básico</h2><p>Quem conversa com quem, e por que deixar um recado em vez de esperar a resposta.</p></div></section>
+
+<section class="band" id="c1" style="--pc:var(--blue)">
+<div class="w">
+<span class="tag">Capítulo 1</span>
+<h2>Programas também conversam</h2>
+<p class="one">O nosso sistema não é um programa só: são três programas separados que precisam trocar informações.</p>
+<div class="t">
+<p>O sistema da clínica vai ter três programas rodando ao mesmo tempo, cada um com uma função:</p>
+<ul>
+<li><b>Consultas.Api</b>: recebe pedidos de fora, como “crie uma consulta” ou “finalize a consulta 101”. <b>API</b> é o nome de um programa que recebe pedidos pela rede e devolve respostas.</li>
+<li><b>Cobranca.Worker</b>: gera a fatura e cobra o paciente. <b>Worker</b> (trabalhador) é um programa sem tela que fica ligado em segundo plano, esperando trabalho chegar.</li>
+<li><b>Notificacao.Worker</b>: envia os emails para o paciente.</li>
+</ul>
+<p>Cada um desses programas é chamado de <b>serviço</b>. Eles rodam separados: podem ser ligados, desligados e atualizados um sem o outro.</p>
+<p>A pergunta que o guia inteiro responde é esta: <b>quando a consulta termina, como a Api avisa a Cobrança que precisa cobrar?</b></p>
+</div>
+<p class="words">Palavras novas: <b>serviço</b> <b>API</b> <b>worker</b></p>
+</div>
+</section>
+
+<section class="band" id="c2" style="--pc:var(--blue);background:var(--soft)">
+<div class="w">
+<span class="tag">Capítulo 2</span>
+<h2>Esperar a resposta ou deixar um recado</h2>
+<p class="one">Existem dois jeitos de um programa avisar outro: ligar e esperar a resposta, ou deixar um recado e seguir em frente.</p>
+<div class="split">
+<div class="cena">
+<h3>Na cozinha</h3>
+<p><b>Jeito 1:</b> o garçom leva o pedido até a cozinha e fica parado na porta esperando o prato. Enquanto isso, nenhuma outra mesa é atendida. Se o cozinheiro foi ao banheiro, o garçom espera. Se a cozinha está fechada, o garçom volta e diz à mesa que não deu.</p>
+<p><b>Jeito 2:</b> o garçom escreve uma comanda, pendura no trilho da cozinha e volta para o salão. O cozinheiro pega a comanda quando puder. Se ele foi ao banheiro, a comanda espera pendurada. Ninguém fica parado e nada se perde.</p>
+</div>
+<div class="sis">
+<h3>No sistema</h3>
+<p><b>Jeito 1 é a comunicação síncrona</b> (“ao mesmo tempo”). A Api chama a Cobrança diretamente, normalmente por <b>HTTP</b> (o mesmo protocolo das páginas web), e espera a resposta. Os dois programas precisam estar funcionando no mesmo instante.</p>
+<p><b>Jeito 2 é a comunicação assíncrona</b> (“não ao mesmo tempo”). A Api deixa um recado e segue. Quem recebe processa quando puder. <b>Mensageria</b> é exatamente isso: programas conversando por recados.</p>
+<p>No dia a dia: uma ligação é síncrona, o outro precisa atender agora. Um WhatsApp é assíncrono, a mensagem fica guardada até a pessoa abrir.</p>
+</div>
+</div>
+<figure class="dg">
+<svg viewBox="0 0 900 250" role="img" aria-label="Em cadeia HTTP, a queda da Notificação derruba a requisição do usuário; com fila, a queda da Cobrança só faz mensagens esperarem.">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="b" x="20" y="22">Jeito 1, síncrono: um chama o outro e espera</text>
+<rect class="bx" x="20" y="40" width="150" height="44" rx="8"/><text x="95" y="67" text-anchor="middle">Consultas.Api</text>
+<rect class="bx" x="260" y="40" width="150" height="44" rx="8"/><text x="335" y="67" text-anchor="middle">Cobrança</text>
+<rect x="500" y="40" width="150" height="44" rx="8" style="fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:6 5"/><text x="575" y="67" text-anchor="middle" style="fill:var(--red)">Notificação fora</text>
+<path class="ar" d="M170 62H256" marker-end="url(#ah2)"/><path class="ar" d="M410 62H496" marker-end="url(#ah2)"/>
+<path d="M575 84V104H95V88" style="fill:none;stroke:var(--red);stroke-width:1.6;stroke-dasharray:5 4" marker-end="url(#ah2)"/>
+<text x="335" y="122" text-anchor="middle" style="fill:var(--red)">o erro volta até o usuário</text>
+<text class="b" x="20" y="162">Jeito 2, assíncrono: deixa o recado numa fila</text>
+<rect class="bx" x="20" y="180" width="150" height="44" rx="8"/><text x="95" y="207" text-anchor="middle">Consultas.Api</text>
+<rect class="qc" x="260" y="182" width="200" height="40" rx="4"/>
+<rect x="400" y="182" width="60" height="40" style="fill:var(--blue);opacity:.85"/><rect x="340" y="182" width="58" height="40" style="fill:var(--blue);opacity:.6"/>
+<path class="ar" d="M300 182V222M340 182V222M400 182V222"/>
+<text class="s" x="360" y="244" text-anchor="middle">os recados esperam aqui</text>
+<rect x="540" y="180" width="150" height="44" rx="8" style="fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:6 5"/><text x="615" y="207" text-anchor="middle" style="fill:var(--red)">Cobrança fora</text>
+<path class="ar" d="M170 202H256" marker-end="url(#ah2)"/><path class="ar" d="M460 202H536" stroke-dasharray="4 4" marker-end="url(#ah2)"/>
+<text x="710" y="198">a Api já respondeu “ok”;</text><text x="710" y="216">a fila anda quando voltar</text>
+</svg>
+<figcaption>O mesmo problema (um serviço fora do ar), dois resultados: no jeito 1 vira erro para o usuário; no jeito 2 vira só um atraso.</figcaption>
+</figure>
+<div class="box">
+<h3>Sobre “ele fica guardando as coisas”</h3>
+<p>A ideia central está certa: o RabbitMQ guarda as mensagens. Dois ajustes:</p>
+<p><b>1.</b> Ele é um <b>intermediário</b>, não um arquivo. Guarda o recado só até o destinatário pegar e confirmar que terminou; depois apaga. Não é lugar para guardar informação para sempre: para isso existe o banco de dados.</p>
+<p style="margin:0"><b>2.</b> Ele guarda em <b>disco</b>, quando configuramos assim (capítulo 4). Se o computador reiniciar, os recados continuam lá. Se fosse só na memória RAM, desligar apagaria tudo.</p>
+</div>
+<div class="t">
+<p><b>Quando o jeito 1 é melhor?</b> Quando quem pede precisa da resposta para continuar. No login, por exemplo, não dá para dizer “te aviso depois se a senha está certa”. Mensageria serve para avisos do tipo “aconteceu isto, quem precisar faça sua parte”.</p>
+</div>
+<p class="words">Palavras novas: <b>síncrono</b> <b>assíncrono</b> <b>HTTP</b> <b>mensageria</b></p>
+</div>
+</section>
+
+<section class="band" id="c3" style="--pc:var(--blue)">
+<div class="w">
+<span class="tag">Capítulo 3</span>
+<h2>Mensagem, produtor, consumidor e broker</h2>
+<p class="one">Quem escreve o recado é o produtor, quem faz o trabalho é o consumidor, e o broker é o intermediário que guarda e entrega.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Na cozinha</th><th>No sistema</th><th>Na clínica</th></tr></thead>
+<tbody>
+<tr><td>A comanda</td><td><b>Mensagem</b>: um pacote de dados com uma informação</td><td>“A consulta 101 terminou, valor R$ 250”</td></tr>
+<tr><td>O garçom</td><td><b>Produtor</b> (producer): quem cria e envia a mensagem. Enviar se diz <b>publicar</b></td><td>Consultas.Api</td></tr>
+<tr><td>O cozinheiro</td><td><b>Consumidor</b> (consumer): quem recebe a mensagem e faz o trabalho. Receber se diz <b>consumir</b></td><td>Cobranca.Worker</td></tr>
+<tr><td>O sistema de comandas inteiro</td><td><b>Broker</b>: programa intermediário que recebe, guarda e entrega mensagens</td><td>RabbitMQ</td></tr>
+</tbody>
+</table>
+</div>
+<div class="split" style="margin-top:20px">
+<div>
+<p><b>Broker</b> quer dizer intermediário, como um corretor. O RabbitMQ é um broker: um programa à parte, que vamos rodar no Docker ao lado dos nossos. Outros brokers famosos: Kafka, Azure Service Bus, Amazon SQS.</p>
+<p>O ponto mais importante: <b>produtor e consumidor nunca falam diretamente</b>. Os dois só conhecem o endereço do RabbitMQ. Por isso a Api nem sabe que a Cobrança existe, e a Cobrança pode estar desligada sem a Api perceber.</p>
+</div>
+<div>
+<p>Dentro da mensagem vai um texto em <b>JSON</b>, o formato de dados mais comum entre programas:</p>
+<pre><code>{
+  "consultaId": 101,
+  "pacienteId": 7,
+  "valor": 250.00,
+  "finalizadaEm": "2026-12-05T14:30:00"
+}</code></pre>
+<p>Junto vão algumas etiquetas, chamadas <b>properties</b>: um número de identificação único da mensagem (o capítulo 11 explica por que ele importa) e o tipo, <code>ConsultaFinalizada</code>.</p>
+</div>
+</div>
+<p class="words">Palavras novas: <b>mensagem</b> <b>produtor</b> <b>publicar</b> <b>consumidor</b> <b>consumir</b> <b>broker</b> <b>JSON</b> <b>properties</b></p>
+</div>
+</section>
+
+<section class="band" id="c4" style="--pc:var(--blue);background:var(--soft)">
+<div class="w">
+<span class="tag">Capítulo 4</span>
+<h2>Fila: onde a mensagem espera</h2>
+<p class="one">Fila é a lista de mensagens esperando alguém processar. A primeira que entra é a primeira que sai.</p>
+<div class="split">
+<div class="cena">
+<h3>Na cozinha</h3>
+<p>O trilho de comandas. A comanda pendurada primeiro é a primeira a ser preparada. Na hora do rush o trilho enche, e o cozinheiro vai tirando no ritmo dele. Ninguém fica sem ser atendido, só demora um pouco mais.</p>
+</div>
+<div class="sis">
+<h3>No sistema</h3>
+<p><b>Fila</b> (em inglês <b>queue</b>) é onde as mensagens ficam guardadas dentro do RabbitMQ. A ordem é <b>FIFO</b>, de “first in, first out”: a primeira a entrar é a primeira a sair, como a fila do banco.</p>
+<p>A mensagem só sai da fila quando o consumidor avisa que terminou (capítulo 8). Até lá, fica guardada.</p>
+</div>
+</div>
+<div class="t">
+<p><b>Fila cheia não é problema, é a vantagem.</b> Se 500 consultas terminarem às 18h, as 500 mensagens esperam na fila e a Cobrança processa no ritmo dela. Isso se chama <b>absorver picos</b>.</p>
+<p><b>Para não perder nada se o RabbitMQ reiniciar</b>, duas configurações precisam estar juntas: a fila tem que ser <b>durável</b> (a fila continua existindo depois do reinício) e a mensagem tem que ser <b>persistente</b> (gravada em disco). Faltou uma delas, perdeu.</p>
+</div>
+<div class="clin">
+<h3>Na clínica</h3>
+<p style="margin:0">A fila da Cobrança vai se chamar <code>cobranca.consulta-finalizada</code>. O RabbitMQ tem um painel web (no projeto, em <code>localhost:15672</code>) onde você vai ver cada fila e quantas mensagens estão esperando, ao vivo. É a demo do topo desta página, só que de verdade.</p>
+</div>
+<p class="words">Palavras novas: <b>fila / queue</b> <b>FIFO</b> <b>absorver picos</b> <b>durável</b> <b>persistente</b></p>
+</div>
+</section>
+
+<section class="band" style="--pc:var(--blue)">
+<div class="w quiz">
+<h2>Teste rápido da parte 1</h2>
+<p class="note">Pense na resposta antes de abrir.</p>
+<details><summary>A Cobrança está desligada quando a consulta termina. A cobrança dessa consulta se perde?</summary><p>Não. A mensagem fica esperando na fila e é processada quando a Cobrança voltar.</p></details>
+<details><summary>A Api precisa saber o endereço da Cobrança?</summary><p>Não. Ela só conhece o RabbitMQ. É isso que deixa os dois independentes.</p></details>
+<details><summary>Por que não usar mensageria para conferir a senha no login?</summary><p>Porque quem pede precisa da resposta na hora para continuar. Isso é trabalho para uma chamada síncrona.</p></details>
+<details><summary>O RabbitMQ é o lugar certo para guardar o histórico de faturas?</summary><p>Não. Ele guarda o recado só até alguém processar. Histórico fica no banco de dados (no nosso caso, o Postgres).</p></details>
+</div>
+</section>
+
+<!-- ===================== PARTE 2 ===================== -->
+<section class="band part p2" id="parte2"><div class="w"><span class="tag">Parte 2</span><h2>Organizando as mensagens</h2><p>Com vários tipos de recado e vários interessados, alguém precisa decidir quem recebe o quê.</p></div></section>
+
+<section class="band" id="c5" style="--pc:var(--amber)">
+<div class="w">
+<span class="tag">Capítulo 5</span>
+<h2>Exchange: quem decide para qual fila a mensagem vai</h2>
+<p class="one">O produtor não escolhe a fila. Ele entrega a mensagem para uma exchange, que lê a etiqueta e coloca uma cópia em cada fila interessada.</p>
+<div class="split">
+<div class="cena">
+<h3>Na cozinha</h3>
+<p>Um restaurante grande tem vários trilhos: cozinha, bar, sobremesas. O garçom não sabe qual trilho é qual. Ele entrega a comanda ao <b>expedidor</b>, que lê o que está escrito e pendura no trilho certo.</p>
+<p>O expedidor segue regras simples, como “tudo que for bebida vai para o trilho do bar”. Se um pedido interessa a dois trilhos, ele tira uma cópia para cada.</p>
+</div>
+<div class="sis">
+<h3>No sistema</h3>
+<p>O expedidor é a <b>exchange</b> (“central de troca”). Ela decide usando duas peças:</p>
+<p><b>Routing key</b> (chave de roteamento): uma etiqueta que o produtor escreve na mensagem, como <code>consulta.finalizada</code>. É o que está escrito na comanda.</p>
+<p><b>Binding</b> (ligação): a regra que liga uma fila à exchange, como “a fila da Cobrança quer mensagens com a etiqueta <code>consulta.finalizada</code>”. É a regra do expedidor.</p>
+</div>
+</div>
+<figure class="dg">
+<svg viewBox="0 0 900 150" role="img" aria-label="Produtor publica com routing key na exchange; o binding leva à fila; o consumidor recebe.">
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="bx" x="16" y="40" width="130" height="52" rx="8"/><text class="b" x="81" y="63" text-anchor="middle">Produtor</text><text class="s" x="81" y="81" text-anchor="middle">garçom</text>
+<path class="ar" d="M146 66H266" marker-end="url(#ah3)"/><text x="206" y="56" text-anchor="middle">routing key</text>
+<circle class="bx" cx="300" cy="66" r="32"/><text class="b" x="300" y="71" text-anchor="middle">exch.</text>
+<text class="s" x="300" y="118" text-anchor="middle">expedidor</text>
+<path class="ar" d="M332 66H436" marker-end="url(#ah3)"/><text x="384" y="56" text-anchor="middle">binding</text>
+<rect class="qc" x="440" y="46" width="200" height="40" rx="4"/><path class="ar" d="M480 46V86M520 46V86M560 46V86M600 46V86"/>
+<text class="b" x="540" y="36" text-anchor="middle">fila</text><text class="s" x="540" y="106" text-anchor="middle">trilho</text>
+<path class="ar" d="M640 66H716" marker-end="url(#ah3)"/>
+<rect class="bx" x="720" y="40" width="160" height="52" rx="8"/><text class="b" x="800" y="63" text-anchor="middle">Consumidor</text><text class="s" x="800" y="81" text-anchor="middle">cozinheiro</text>
+</svg>
+<figcaption>O caminho de toda mensagem no RabbitMQ. A exchange só distribui e não guarda nada; quem guarda é a fila.</figcaption>
+</figure>
+<div class="t">
+<p><b>Por que um intermediário a mais?</b> Para o garçom não precisar conhecer os trilhos. Se amanhã abrir um trilho de pizza, só as regras do expedidor mudam. Na clínica, quando criarmos a Notificação, a Api não muda nada.</p>
+<p><b>E se nenhuma regra servir?</b> A exchange joga a mensagem fora, sem avisar. Ela não guarda nada.</p>
+<h3 style="margin-top:22px">Os tipos de exchange</h3>
+<ul>
+<li><b>direct</b>: a etiqueta precisa ser idêntica à regra.</li>
+<li><b>fanout</b>: ignora a etiqueta e manda uma cópia para todas as filas ligadas. É um “aviso geral”.</li>
+<li><b>topic</b>: a etiqueta é feita de palavras separadas por ponto, e a regra pode usar coringas. <code>*</code> vale exatamente uma palavra. <code>#</code> vale qualquer quantidade de palavras, inclusive nenhuma.</li>
+</ul>
+</div>
+<div class="clin">
+<h3>Na clínica</h3>
+<p>Uma exchange do tipo topic chamada <code>clinica.eventos</code>. As etiquetas seguem o formato <i>coisa.o-que-aconteceu</i>: <code>consulta.finalizada</code>, <code>fatura.gerada</code>, <code>pagamento.aprovado</code>, <code>pagamento.recusado</code>.</p>
+<p style="margin:0">A fila da Notificação usa as regras <code>fatura.*</code> e <code>pagamento.*</code>, ou seja, “qualquer coisa sobre fatura ou pagamento”. Teste abaixo:</p>
+</div>
+<div class="panel">
+<label for="rk" style="font-weight:800;display:block;margin-bottom:8px">Escreva uma routing key</label>
+<input type="text" id="rk" value="pagamento.recusado" autocomplete="off" spellcheck="false">
+<div class="row" style="margin-top:10px" id="presets"></div>
+<label class="ck"><input type="checkbox" id="ex"> Mostrar também filas de exemplo (<code>*.recusado</code> e <code>#</code>)</label>
+<div class="scroll"><table><thead><tr><th>Fila</th><th>Regra (binding)</th><th>Resultado</th></tr></thead><tbody id="bind"></tbody></table></div>
+<p class="res" id="res"></p>
+</div>
+<p class="words">Palavras novas: <b>exchange</b> <b>routing key</b> <b>binding</b> <b>direct</b> <b>fanout</b> <b>topic</b></p>
+</div>
+</section>
+
+<section class="band" id="c6" style="--pc:var(--amber);background:var(--soft)">
+<div class="w">
+<span class="tag">Capítulo 6</span>
+<h2>Evento ou comando</h2>
+<p class="one">Um comando manda alguém fazer algo. Um evento conta que algo aconteceu, e quem se interessar reage.</p>
+<div class="split">
+<div class="cena">
+<h3>Na cozinha</h3>
+<p>Comanda escrita “<b>Faça um bife</b>”: é uma ordem, para alguém específico.</p>
+<p>Aviso “<b>A mesa 4 sentou</b>”: é um fato. O garçom leva água, a cozinha prepara o couvert, o caixa abre a conta. Quem avisou não precisa saber quem vai reagir.</p>
+</div>
+<div class="sis">
+<h3>No sistema</h3>
+<p><b>Comando</b>: uma ordem, com um destinatário, escrita no imperativo. Exemplo: <code>GerarFatura</code>.</p>
+<p><b>Evento</b>: um fato que já aconteceu, escrito no passado. Exemplo: <code>ConsultaFinalizada</code>. Pode ter nenhum, um ou vários interessados.</p>
+</div>
+</div>
+<div class="clin">
+<h3>Na clínica</h3>
+<p style="margin:0">Só usamos eventos. A Api apenas anuncia “a consulta terminou”. Quem decide cobrar é a Cobrança. Se um dia a clínica quiser também um serviço de pesquisa de satisfação, ele passa a ouvir o mesmo evento e a Api não muda nada.</p>
+</div>
+<p class="words">Palavras novas: <b>evento</b> <b>comando</b></p>
+</div>
+</section>
+
+<section class="band" id="c7" style="--pc:var(--amber)">
+<div class="w">
+<span class="tag">Capítulo 7</span>
+<h2>Microsserviço: cada setor com o seu próprio caderno</h2>
+<p class="one">Microsserviço é um programa pequeno e independente que é o único dono dos seus dados.</p>
+<div class="split">
+<div class="cena">
+<h3>Na cozinha</h3>
+<p>A cozinha tem a sua despensa, o bar tem a dele. O barman não entra na despensa da cozinha pegar limão. Se a cozinha reorganizar as prateleiras, o bar nem fica sabendo. Cada setor pode mudar o seu jeito de trabalhar sem atrapalhar o outro.</p>
+</div>
+<div class="sis">
+<h3>No sistema</h3>
+<p>Um <b>microsserviço</b> pode ser alterado, publicado e escalado sozinho, e é o único que mexe nos seus dados. Se dois serviços mexessem na mesma tabela, mudar uma coluna para um quebraria o outro, e eles deixariam de ser independentes.</p>
+<p>O oposto é o <b>monólito</b>: um programa único que faz tudo.</p>
+</div>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Serviço</th><th>É dono de</th><th>Ouve</th><th>Publica</th></tr></thead>
+<tbody>
+<tr><td><b>Consultas.Api</b></td><td>pacientes e consultas</td><td>pedidos HTTP</td><td><code>consulta.finalizada</code></td></tr>
+<tr><td><b>Cobranca.Worker</b></td><td>faturas e pagamentos</td><td><code>consulta.finalizada</code></td><td><code>fatura.gerada</code>, <code>pagamento.aprovado</code>, <code>pagamento.recusado</code></td></tr>
+<tr><td><b>Notificacao.Worker</b></td><td>emails enviados</td><td><code>fatura.*</code>, <code>pagamento.*</code></td><td>nada</td></tr>
+</tbody>
+</table>
+</div>
+<div class="t" style="margin-top:18px">
+<p>No projeto teremos um banco Postgres só, dividido em três <b>schemas</b>. Schema é como uma pasta de tabelas dentro do banco: <code>consultas</code>, <code>cobranca</code>, <code>notificacao</code>. A regra é que nenhum serviço abre a pasta do outro.</p>
+<p><b>Então como a Cobrança sabe o valor da consulta?</b> O valor já vem dentro da mensagem. Ela não precisa perguntar a ninguém.</p>
+<p><b>Para a entrevista:</b> microsserviço tem custo. São mais programas para rodar e monitorar, e um erro fica mais difícil de rastrear. Muitas empresas ficam melhor com um monólito bem organizado. Aqui usamos microsserviços para aprender, e saber dizer quando <i>não</i> usar conta ponto.</p>
+</div>
+<p class="words">Palavras novas: <b>microsserviço</b> <b>monólito</b> <b>schema</b></p>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+<div class="w quiz">
+<h2>Teste rápido da parte 2</h2>
+<details><summary>Quem escolhe a fila: o produtor ou a exchange?</summary><p>A exchange. O produtor só escolhe a etiqueta (routing key).</p></details>
+<details><summary>Na clínica, para qual fila vai uma mensagem com a etiqueta pagamento.recusado?</summary><p>Para <code>notificacao.eventos</code>, por causa da regra <code>pagamento.*</code>.</p></details>
+<details><summary>A etiqueta pagamento.estorno.parcial casa com a regra pagamento.*?</summary><p>Não. O <code>*</code> vale exatamente uma palavra, e ali tem duas depois de “pagamento”. Precisaria de <code>pagamento.#</code>.</p></details>
+<details><summary>ConsultaFinalizada é evento ou comando?</summary><p>Evento: um fato no passado, sem destinatário definido.</p></details>
+<details><summary>A Cobrança pode consultar a tabela de consultas para saber o valor?</summary><p>Não. Essa tabela é da Consultas.Api. O valor chega dentro da mensagem.</p></details>
+</div>
+</section>
+
+<!-- ===================== PARTE 3 ===================== -->
+<section class="band part p3" id="parte3"><div class="w"><span class="tag">Parte 3</span><h2>Quando dá errado</h2><p>Até aqui, tudo funcionou. Em entrevista, a maioria das perguntas é sobre o que acontece quando algo falha. Esta é a parte mais importante para entrevista.</p></div></section>
+
+<section class="band" id="c8" style="--pc:var(--red)">
+<div class="w">
+<span class="tag">Capítulo 8</span>
+<h2>Ack: o “pronto, pode tirar”</h2>
+<p class="one">O consumidor só avisa “terminei” depois de terminar. Até esse aviso, o RabbitMQ mantém a mensagem guardada.</p>
+<div class="split">
+<div class="cena">
+<h3>Na cozinha</h3>
+<p>O cozinheiro pega a comanda e põe no bolso. Se ele passar mal no meio do prato, a comanda vai embora com ele, e o pedido some.</p>
+<p>Jeito melhor: a comanda fica no trilho com uma marca “em preparo pelo João”. Só quando o prato sai, João tira a comanda. Se João passar mal, o gerente vê a comanda marcada sem ninguém cuidando e libera para outro cozinheiro.</p>
+</div>
+<div class="sis">
+<h3>No sistema</h3>
+<p><b>Ack</b> (de acknowledgement, “confirmação”) é o aviso do consumidor para o RabbitMQ: “terminei, pode apagar”.</p>
+<p>Entre a entrega e o ack, a mensagem fica <b>unacked</b> (“entregue, mas não confirmada”). Se o consumidor cair nesse meio-tempo, o RabbitMQ devolve a mensagem para a fila, marcada como <b>redelivered</b> (reentregue).</p>
+<p>O contrário do ack é o <b>nack</b>: “não deu”. Ele pode devolver a mensagem para a fila ou descartá-la.</p>
+</div>
+</div>
+<div class="t">
+<p>Existem dois modos:</p>
+<ul>
+<li><b>Ack manual</b>: o nosso código manda o ack depois de terminar o trabalho. É seguro, e é o que vamos usar.</li>
+<li><b>autoAck</b> (automático): o RabbitMQ considera a mensagem resolvida no momento em que entrega. É mais rápido, mas se o programa cair, a mensagem se perde. É a comanda no bolso.</li>
+</ul>
+<p>Experimente os dois. Clique em “processa” algumas vezes, depois em “cai”, e compare:</p>
+</div>
+<div class="panel">
+<div class="row">
+<label class="ck"><input type="radio" name="mode" value="manual" checked style="accent-color:var(--blue)"> Ack manual</label>
+<label class="ck"><input type="radio" name="mode" value="auto" style="accent-color:var(--blue)"> autoAck</label>
+<label for="pf" style="font-weight:600">Prefetch (capítulo 9)</label>
+<select id="pf"><option>1</option><option selected>3</option><option>5</option></select>
+</div>
+<div class="row" style="margin-top:8px">
+<button class="pill" id="bProc">Consumidor processa uma</button>
+<button class="pill" id="bCrash" style="border-color:var(--red)">Consumidor cai</button>
+<button class="pill" id="bReset">Recomeçar</button>
+</div>
+<div class="lanes">
+<div class="lane"><h4>Esperando na fila</h4><div id="qReady"></div></div>
+<div class="lane"><h4 id="lblUn">Com o consumidor, sem ack</h4><div id="qUn"></div></div>
+<div class="lane"><h4>Processadas</h4><div id="qDone"></div></div>
+<div class="lane"><h4>Perdidas</h4><div id="qLost"></div></div>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</div>
+<p class="words">Palavras novas: <b>ack</b> <b>unacked</b> <b>redelivered</b> <b>nack</b> <b>autoAck</b></p>
+</div>
+</section>
+
+<section class="band" id="c9" style="--pc:var(--red);background:var(--soft)">
+<div class="w">
+<span class="tag">Capítulo 9</span>
+<h2>Prefetch e vários consumidores</h2>
+<p class="one">Prefetch é quantas mensagens cada consumidor pode segurar de uma vez. Vários consumidores na mesma fila dividem o trabalho.</p>
+<div class="split">
+<div class="cena">
+<h3>Na cozinha</h3>
+<p>Quantas comandas cada cozinheiro pode pegar de uma vez? Se for uma, ele vai e volta do trilho toda hora. Se forem vinte, o colega fica sem nada para fazer, e se ele passar mal, vinte comandas voltam para o trilho.</p>
+<p>No rush, o restaurante chama mais um cozinheiro para o mesmo trilho. Os dois dividem as comandas.</p>
+</div>
+<div class="sis">
+<h3>No sistema</h3>
+<p><b>Prefetch</b> é o número máximo de mensagens sem ack que o RabbitMQ deixa com cada consumidor. Vamos começar com 10 e ajustar medindo.</p>
+<p>Ligar vários consumidores na mesma fila se chama <b>consumidores concorrentes</b>. O RabbitMQ distribui as mensagens entre eles. Aumentar a capacidade ligando mais cópias de um programa se chama <b>escalar</b>.</p>
+</div>
+</div>
+<div class="t">
+<p><b>O efeito colateral é a ordem.</b> Se dois cozinheiros pegam as comandas 1 e 2, o prato 2 pode sair antes. Com dois consumidores, a fatura da consulta 102 pode ser criada antes da 101. O sistema precisa funcionar bem mesmo assim.</p>
+</div>
+<div class="clin"><h3>Na clínica</h3><p style="margin:0">Na etapa 2 você roda <code>docker compose up --scale cobranca=2</code>, que liga duas cópias da Cobrança, e vê no painel do RabbitMQ as mensagens sendo divididas entre elas.</p></div>
+<p class="words">Palavras novas: <b>prefetch</b> <b>consumidores concorrentes</b> <b>escalar</b></p>
+</div>
+</section>
+
+<section class="band" id="c10" style="--pc:var(--red)">
+<div class="w">
+<span class="tag">Capítulo 10</span>
+<h2>Cada tipo de problema tem um destino diferente</h2>
+<p class="one">Cartão recusado não é erro, é uma resposta. Sistema fora do ar é erro temporário: espera e tenta de novo. Mensagem quebrada é erro permanente: separa para alguém olhar.</p>
+<div class="split">
+<div class="cena">
+<h3>Na cozinha</h3>
+<p><b>a)</b> O cliente não tem dinheiro para pagar. Não é problema da cozinha: o prato saiu, a conta é que não foi paga. Anota e segue.</p>
+<p><b>b)</b> O gás acabou e o fornecedor chega em 5 minutos. Tentar de novo daqui a pouco resolve.</p>
+<p style="margin:0"><b>c)</b> A comanda pede um prato que não existe no cardápio. Tentar de novo nunca vai adiantar. Separa numa caixa para o gerente olhar.</p>
+</div>
+<div class="sis">
+<h3>No sistema</h3>
+<p>A Cobrança chama um <b>gateway de pagamento</b>: um serviço externo que cobra o cartão (no mundo real, empresas como Stripe ou PagSeguro). O nosso será falso e vai inventar respostas, inclusive falhas, para testarmos.</p>
+<p>Uma mensagem que sempre vai falhar, não importa quantas vezes você tente, se chama <b>poison message</b> (mensagem envenenada).</p>
+</div>
+</div>
+<div class="scroll" style="margin-bottom:18px">
+<table class="stack">
+<thead><tr><th>Situação</th><th>Que tipo de problema é</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr><td>Gateway responde “cartão recusado”</td><td>Não é erro: é o resultado</td><td>Dar ack e publicar <code>pagamento.recusado</code></td></tr>
+<tr><td>Gateway fora do ar ou demorando</td><td>Temporário</td><td>Tentar de novo, esperando cada vez mais</td></tr>
+<tr><td>Mensagem com JSON quebrado, ou consulta que não existe</td><td>Permanente</td><td>Mandar para a fila de erro</td></tr>
+<tr><td>Bug no nosso código</td><td>Permanente até corrigir</td><td>Fila de erro; reprocessar depois da correção</td></tr>
+</tbody>
+</table>
+</div>
+<div class="t">
+<h3>Tentar de novo, mas esperando</h3>
+<p>Tentar de novo se chama <b>retry</b>. Por que não tentar na hora? Se o gás acabou, tentar um segundo depois falha de novo, mil vezes seguidas, e o cozinheiro fica preso nisso. O certo é esperar: 1 segundo, depois 5, depois 30.</p>
+<p><b>Como fazer o RabbitMQ esperar?</b> Ele não tem a função “entregue daqui a 5 segundos”. O truque usa duas coisas que ele tem:</p>
+<ul>
+<li><b>TTL</b> (time to live, “tempo de vida”): uma fila pode ter um prazo de validade para as mensagens.</li>
+<li><b>Dead-letter</b> (“carta morta”): quando uma mensagem vence ou é rejeitada, o RabbitMQ pode mandá-la para outro lugar em vez de jogar fora.</li>
+</ul>
+<p>Juntando: criamos uma <b>fila de espera</b> sem nenhum consumidor, com TTL de 5 segundos, cuja dead-letter aponta de volta para a fila principal. A mensagem entra, ninguém pega, vence depois de 5 segundos e volta para a fila principal. Pronto: esperou 5 segundos.</p>
+<p>Depois da terceira falha, a mensagem vai para a <b>fila de erro</b> (<code>cobranca.erro</code>), a caixa do gerente. Fica lá até alguém investigar e mandar reprocessar.</p>
+</div>
+<figure class="dg">
+<svg viewBox="0 0 760 285" role="img" aria-label="Falha temporária manda a mensagem para uma fila de espera de 1, 5 ou 30 segundos; quando vence, ela volta à fila principal; na terceira falha vai para cobranca.erro.">
+<defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path d="M700 54H740M700 99H740M700 144H740V8H130V126" style="fill:none;stroke:var(--amber);stroke-width:2" marker-end="url(#ah4)"/>
+<text x="435" y="27" text-anchor="middle">o tempo vence e a mensagem volta para a fila principal</text>
+<rect class="qc" x="20" y="130" width="220" height="40" rx="4"/><path class="ar" d="M64 130V170M108 130V170M152 130V170M196 130V170"/>
+<text class="b" x="130" y="192" text-anchor="middle">fila principal</text>
+<path class="ar" d="M240 150H286" marker-end="url(#ah4)"/>
+<rect class="bx" x="290" y="125" width="140" height="50" rx="8"/><text class="b" x="360" y="155" text-anchor="middle">Cobranca.Worker</text>
+<path d="M430 145H516M470 145V54H516M470 99H516" style="fill:none;stroke:var(--amber);stroke-width:2" marker-end="url(#ah4)"/>
+<text x="440" y="172" style="fill:var(--amber)">falhou</text>
+<rect class="qc" x="520" y="40" width="180" height="28" rx="4" style="stroke:var(--amber)"/><text x="610" y="59" text-anchor="middle">espera 1 s</text>
+<rect class="qc" x="520" y="85" width="180" height="28" rx="4" style="stroke:var(--amber)"/><text x="610" y="104" text-anchor="middle">espera 5 s</text>
+<rect class="qc" x="520" y="130" width="180" height="28" rx="4" style="stroke:var(--amber)"/><text x="610" y="149" text-anchor="middle">espera 30 s</text>
+<path d="M360 175V231H516" style="fill:none;stroke:var(--red);stroke-width:2" marker-end="url(#ah4)"/>
+<rect class="qc" x="520" y="215" width="180" height="32" rx="4" style="stroke:var(--red)"/><text class="b" x="610" y="236" text-anchor="middle" style="fill:var(--red)">cobranca.erro</text>
+<text x="610" y="270" text-anchor="middle" style="fill:var(--red)">3ª falha ou erro permanente</text>
+<path d="M320 175V246" style="fill:none;stroke:var(--green);stroke-width:2" marker-end="url(#ah4)"/>
+<text x="300" y="268" text-anchor="middle" style="fill:var(--green)">deu certo: ack</text>
+</svg>
+<figcaption>Primeira falha: espera 1 s. Segunda: 5 s. Terceira: 30 s. Se falhar de novo, vai para a fila de erro. As filas de espera não têm consumidor: só seguram a mensagem pelo tempo combinado.</figcaption>
+</figure>
+<p class="words">Palavras novas: <b>gateway de pagamento</b> <b>poison message</b> <b>retry</b> <b>TTL</b> <b>dead-letter</b> <b>fila de espera</b> <b>fila de erro</b></p>
+</div>
+</section>
+
+<section class="band" id="c11" style="--pc:var(--red);background:var(--soft)">
+<div class="w">
+<span class="tag">Capítulo 11</span>
+<h2>A mesma mensagem duas vezes</h2>
+<p class="one">Às vezes a mesma mensagem chega duas vezes. Não dá para impedir; dá para fazer o consumidor perceber e não repetir o trabalho.</p>
+<div class="split">
+<div class="cena">
+<h3>Na cozinha</h3>
+<p>João termina o bife, entrega na mesa e, antes de tirar a comanda do trilho, passa mal. O gerente vê a comanda sem confirmação e libera para outro cozinheiro. Sai um segundo bife para a mesma mesa.</p>
+<p>Solução: um caderno ao lado do trilho. Antes de começar, o cozinheiro procura o número da comanda no caderno. Se já está lá, alguém já fez: só joga a comanda fora.</p>
+</div>
+<div class="sis">
+<h3>No sistema</h3>
+<p>Isso acontece de verdade: a Cobrança grava a fatura no banco e cai antes de mandar o ack. A mensagem volta para a fila (capítulo 8), e sem cuidado a fatura seria criada duas vezes. O paciente seria cobrado em dobro.</p>
+<p>A solução tem nome: o consumidor precisa ser <b>idempotente</b>. Quer dizer que processar a mesma mensagem duas vezes dá o mesmo resultado que processar uma.</p>
+</div>
+</div>
+<div class="t">
+<p><b>Como fazer (etapa 4):</b> toda mensagem tem um número de identificação único, o <b>message_id</b> (aquelas properties do capítulo 3). A Cobrança tem uma tabela <code>mensagens_processadas</code>, que é o caderno. Antes de criar a fatura, grava o message_id ali. Se o id já existir, a mensagem é repetida: dá ack e ignora.</p>
+<p><b>O detalhe que faz funcionar:</b> gravar o id e criar a fatura precisam acontecer na mesma <b>transação</b>. Transação é um grupo de operações no banco em que ou tudo acontece, ou nada acontece. Se fossem duas operações separadas, cair bem entre as duas estragaria a proteção.</p>
+</div>
+<pre><code>BEGIN;                                    -- começa a transação
+INSERT INTO cobranca.mensagens_processadas (message_id) VALUES (@messageId);
+                                          -- se esse id já existe, dá erro aqui e nada é gravado
+INSERT INTO cobranca.faturas (consulta_id, valor) VALUES (@consultaId, @valor);
+COMMIT;                                   -- grava as duas coisas juntas
+-- só depois do COMMIT o worker manda o ack</code></pre>
+<div class="box">
+<h3>Três nomes que caem em entrevista</h3>
+<p><b>At-most-once</b> (no máximo uma vez): nunca repete, mas pode perder. É o autoAck.</p>
+<p><b>At-least-once</b> (pelo menos uma vez): nunca perde, mas pode repetir. É o ack manual, e é o nosso caso.</p>
+<p style="margin:0"><b>Exactly-once</b> (exatamente uma vez): na prática não existe de ponta a ponta, porque a rede pode falhar em qualquer momento. O jeito de chegar no mesmo efeito é at-least-once com consumidor idempotente.</p>
+</div>
+<p class="words">Palavras novas: <b>idempotente</b> <b>message_id</b> <b>transação</b> <b>at-most-once</b> <b>at-least-once</b> <b>exactly-once</b></p>
+</div>
+</section>
+
+<section class="band" id="c12" style="--pc:var(--red)">
+<div class="w">
+<span class="tag">Capítulo 12</span>
+<h2>O recado que nunca saiu (outbox)</h2>
+<p class="one">Primeiro anota o recado junto com o dado, no mesmo lugar e de uma vez só. Depois, outro programa se encarrega de enviar.</p>
+<div class="split">
+<div class="cena">
+<h3>Na cozinha</h3>
+<p>O garçom anota o pedido no caderno do caixa e depois vai pendurar a comanda. No caminho, tropeça e esquece. O caixa acha que tem um pedido; a cozinha nunca ficou sabendo.</p>
+<p>Solução: o garçom só escreve num lugar, o caderno do caixa, na página “comandas a pendurar”. Um ajudante passa a cada segundo, pendura o que está nessa página e risca o que já pendurou.</p>
+</div>
+<div class="sis">
+<h3>No sistema</h3>
+<p>Ao finalizar a consulta, a Api faz duas coisas: grava no Postgres e publica no RabbitMQ. São dois sistemas diferentes, e não existe transação que pegue os dois juntos. Se a Api cair entre um e outro, a consulta fica finalizada e ninguém cobra. Esse problema se chama <b>dual write</b> (escrita dupla).</p>
+<p>A solução se chama <b>outbox</b> (“caixa de saída”, como a do email).</p>
+</div>
+</div>
+<figure class="dg">
+<svg viewBox="0 0 900 250" role="img" aria-label="Sem outbox, a queda entre gravar e publicar perde o recado; com outbox, o recado é gravado na mesma transação e um publicador envia depois.">
+<defs><marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="b" x="20" y="20">Sem outbox</text>
+<rect class="bx" x="20" y="80" width="120" height="44" rx="8"/><text x="80" y="107" text-anchor="middle">Consultas.Api</text>
+<rect class="bx" x="230" y="36" width="160" height="40" rx="8"/><text x="310" y="61" text-anchor="middle">Postgres</text>
+<rect class="bx" x="230" y="130" width="160" height="40" rx="8"/><text x="310" y="155" text-anchor="middle">RabbitMQ</text>
+<path class="ar" d="M140 92L226 60" marker-end="url(#ah5)"/><text x="160" y="58">1. grava</text>
+<path d="M140 112L226 146" style="fill:none;stroke:var(--red);stroke-width:1.6;stroke-dasharray:5 4" marker-end="url(#ah5)"/><text x="148" y="160" style="fill:var(--red)">2. publica</text>
+<path d="M176 118l12 12m0-12l-12 12" style="stroke:var(--red);stroke-width:3"/>
+<text x="20" y="206" style="fill:var(--red)">caiu entre 1 e 2:</text><text x="20" y="224" style="fill:var(--red)">recado perdido, ninguém cobra</text>
+<path d="M450 10V240" style="stroke:var(--line);stroke-width:1.5"/>
+<text class="b" x="480" y="20">Com outbox</text>
+<rect class="bx" x="480" y="40" width="130" height="44" rx="8"/><text x="545" y="67" text-anchor="middle">Consultas.Api</text>
+<rect class="bx" x="700" y="30" width="180" height="70" rx="8"/><text class="b" x="790" y="52" text-anchor="middle">Postgres</text><text x="790" y="72" text-anchor="middle">consulta + recado</text><text class="s" x="790" y="90" text-anchor="middle">numa transação só</text>
+<path class="ar" d="M610 62H696" marker-end="url(#ah5)"/><text x="653" y="52" text-anchor="middle">grava</text>
+<rect class="bx" x="480" y="160" width="130" height="44" rx="8"/><text x="545" y="187" text-anchor="middle">Publicador</text>
+<rect class="bx" x="720" y="160" width="160" height="44" rx="8"/><text x="800" y="187" text-anchor="middle">RabbitMQ</text>
+<path class="ar" d="M740 100V130H545V156" marker-end="url(#ah5)"/><text x="650" y="122" text-anchor="middle">lê recados pendentes</text>
+<path d="M610 182H716" style="fill:none;stroke:var(--green);stroke-width:2" marker-end="url(#ah5)"/><text x="663" y="224" text-anchor="middle" style="fill:var(--green)">confirmado → marca enviado</text>
+</svg>
+<figcaption>À direita, a consulta e o recado nascem juntos. O publicador é o ajudante que pendura as comandas.</figcaption>
+</figure>
+<div class="t">
+<p><b>Como funciona:</b> na mesma transação que finaliza a consulta, a Api grava o recado numa tabela chamada <code>outbox</code>. Um programa em segundo plano (no .NET, um <b>BackgroundService</b>) lê essa tabela, publica no RabbitMQ, espera o RabbitMQ confirmar que recebeu e marca o recado como enviado.</p>
+<p>Essa confirmação do RabbitMQ para o produtor se chama <b>publisher confirm</b>. É o ack, só que no sentido contrário: do broker para quem publicou.</p>
+<p><b>E se o publicador cair depois de publicar e antes de marcar como enviado?</b> O recado é publicado duas vezes. Tudo bem: a Cobrança é idempotente (capítulo 11) e ignora a repetida. Uma técnica cobre o buraco da outra.</p>
+</div>
+<p class="words">Palavras novas: <b>dual write</b> <b>outbox</b> <b>BackgroundService</b> <b>publisher confirm</b></p>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+<div class="w quiz">
+<h2>Teste rápido da parte 3</h2>
+<details><summary>A Cobrança criou a fatura e caiu antes do ack. O que acontece?</summary><p>A mensagem volta para a fila e é entregue de novo. A tabela de mensagens processadas mostra que aquele id já foi feito, então ela só dá ack e não cria uma segunda fatura.</p></details>
+<details><summary>Cartão recusado deve ir para o retry?</summary><p>Não. É um resultado, não um erro. A Cobrança dá ack e publica <code>pagamento.recusado</code>.</p></details>
+<details><summary>Por que não tentar de novo imediatamente quando o gateway está fora?</summary><p>Porque um problema temporário não se resolve em milissegundos. Tentar na hora vira um loop de falhas. Esperar 1, 5 e 30 segundos dá tempo para o gateway voltar.</p></details>
+<details><summary>Com autoAck, o que acontece se o programa cair?</summary><p>As mensagens que ele tinha recebido se perdem, porque o RabbitMQ já tinha apagado na entrega.</p></details>
+<details><summary>Que problema a outbox resolve?</summary><p>O de gravar no banco e não conseguir publicar no RabbitMQ (dual write). Com outbox, o recado é gravado junto com o dado, na mesma transação.</p></details>
+</div>
+</section>
+
+<!-- ===================== PARTE 4 ===================== -->
+<section class="band part p4" id="parte4"><div class="w"><span class="tag">Parte 4</span><h2>Juntando tudo</h2><p>O fluxo completo da clínica, e onde o Kafka entra.</p></div></section>
+
+<section class="band" id="c13" style="--pc:var(--green)">
+<div class="w">
+<span class="tag">Capítulo 13</span>
+<h2>O sistema da clínica, do começo ao fim</h2>
+<p class="one">Agora você conhece cada palavra deste desenho. Clique e acompanhe a explicação passo a passo.</p>
+<figure class="dg" style="margin-top:0">
+<svg viewBox="0 0 1000 440" role="img" aria-label="Consultas.Api publica consulta.finalizada na exchange clinica.eventos, que entrega na fila da Cobrança; a Cobrança publica fatura.gerada e pagamento, que a exchange entrega na fila da Notificação, que envia email.">
+<path id="pApi" class="tr" d="M170 90 H300 L398 188"/>
+<path id="pCob" class="tr" d="M441 189 L540 90 H760 H820"/>
+<path id="pBack" class="tr" d="M900 120 V210 H450"/>
+<path id="pNot" class="tr" d="M441 231 L530 320 H760 H820"/>
+<path id="pMail" class="tr" d="M900 350 V392"/>
+<rect class="bx" x="20" y="60" width="150" height="60" rx="8"/>
+<text class="b" x="95" y="88" text-anchor="middle">Consultas.Api</text>
+<text class="s" x="95" y="106" text-anchor="middle">produtor</text>
+<circle class="bx" cx="420" cy="210" r="30"/>
+<text class="b" x="420" y="215" text-anchor="middle">topic</text>
+<text class="b" x="378" y="250" text-anchor="end">exchange</text>
+<text x="378" y="268" text-anchor="end">clinica.eventos</text>
+<rect class="qc" x="560" y="70" width="200" height="40" rx="4"/>
+<path class="ar" d="M600 70V110M640 70V110M680 70V110M720 70V110"/>
+<text class="b" x="660" y="58" text-anchor="middle">fila cobranca.consulta-finalizada</text>
+<text class="s" x="660" y="132" text-anchor="middle">regra: consulta.finalizada</text>
+<rect class="bx" x="820" y="60" width="160" height="60" rx="8"/>
+<text class="b" x="900" y="88" text-anchor="middle">Cobranca.Worker</text>
+<text class="s" x="900" y="106" text-anchor="middle">consumidor</text>
+<text id="ackC" class="ack" x="980" y="142" text-anchor="end">ack</text>
+<text class="s" x="680" y="236" text-anchor="middle">a Cobrança também publica</text>
+<rect class="qc" x="560" y="300" width="200" height="40" rx="4"/>
+<path class="ar" d="M600 300V340M640 300V340M680 300V340M720 300V340"/>
+<text class="b" x="660" y="288" text-anchor="middle">fila notificacao.eventos</text>
+<text class="s" x="660" y="362" text-anchor="middle">regras: fatura.* e pagamento.*</text>
+<rect class="bx" x="820" y="290" width="160" height="60" rx="8"/>
+<text class="b" x="900" y="318" text-anchor="middle">Notificacao.Worker</text>
+<text class="s" x="900" y="336" text-anchor="middle">consumidor</text>
+<text id="ackN" class="ack" x="980" y="372" text-anchor="end">ack</text>
+<rect class="bx" x="870" y="392" width="60" height="40" rx="3"/>
+<path class="ar" d="M870 392 L900 414 L930 392"/>
+<text x="858" y="418" text-anchor="end">email</text>
+<circle id="tok" r="10" cx="170" cy="90" style="display:none;stroke:var(--bg);stroke-width:3"/>
+</svg>
+</figure>
+<div class="hero-grid">
+<div class="ctl">
+<button class="go" id="go">Finalizar uma consulta</button>
+<label class="ck"><input type="checkbox" id="rec" style="accent-color:var(--red)"> Cartão do paciente recusado</label>
+<ul class="leg">
+<li><i style="background:var(--blue)"></i>consulta.finalizada</li>
+<li><i style="background:var(--amber)"></i>fatura.gerada</li>
+<li><i style="background:var(--green)"></i>pagamento.aprovado</li>
+<li><i style="background:var(--red)"></i>pagamento.recusado</li>
+</ul>
+</div>
+<ol id="log" aria-live="polite"><li>Clique em “Finalizar uma consulta”.</li></ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="c14" style="--pc:var(--green);background:var(--soft)">
+<div class="w">
+<span class="tag">Capítulo 14</span>
+<h2>E o Kafka?</h2>
+<p class="one">O RabbitMQ entrega o recado e apaga. O Kafka anota tudo num diário que não se apaga, e cada leitor lê no seu ritmo.</p>
+<div class="split">
+<div class="cena">
+<h3>Na cozinha</h3>
+<p>O trilho de comandas é o RabbitMQ: o cozinheiro pega, faz e joga a comanda fora.</p>
+<p>Agora imagine um <b>diário do restaurante</b>, onde tudo o que acontece é anotado em ordem e nada é apagado. O contador lê no fim do mês, o gerente lê toda manhã, a nutricionista lê quando quer, e qualquer um pode voltar páginas para reler.</p>
+</div>
+<div class="sis">
+<h3>No sistema</h3>
+<p>O Kafka funciona como esse diário. As mensagens ficam guardadas por dias ou mais, mesmo depois de lidas. Cada leitor guarda o número da página onde parou, chamado <b>offset</b>, e pode voltar para reler o passado.</p>
+</div>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>RabbitMQ (trilho)</th><th>Kafka (diário)</th></tr></thead>
+<tbody>
+<tr><td><b>Depois de lida</b></td><td>Apagada</td><td>Continua guardada</td></tr>
+<tr><td><b>Reler o passado</b></td><td>Não dá</td><td>Dá</td></tr>
+<tr><td><b>Distribuir</b></td><td>Regras ricas (exchanges, bindings)</td><td>Simples: cada leitor lê o tópico inteiro</td></tr>
+<tr><td><b>Bom para</b></td><td>Trabalho a fazer: cobrar, mandar email</td><td>Histórico, auditoria, muitos leitores, volume muito alto</td></tr>
+<tr><td><b>No projeto</b></td><td>Fase 1: o fluxo de cobrança</td><td>Fase 2: um histórico de todos os eventos, relido desde o início</td></tr>
+</tbody>
+</table>
+</div>
+<div class="t" style="margin-top:18px">
+<p><b>Resposta curta de entrevista:</b> “RabbitMQ quando a mensagem é trabalho a fazer; Kafka quando o evento é um registro que vários sistemas vão querer ler, inclusive no futuro.”</p>
+<p>Na nuvem, o Azure Service Bus e o Amazon SQS fazem o papel do RabbitMQ. O Service Bus é bem comum no mercado .NET, e tudo deste guia vale para ele.</p>
+</div>
+<p class="words">Palavras novas: <b>Kafka</b> <b>offset</b></p>
+</div>
+</section>
+
+<section class="band" id="glossario">
+<div class="w">
+<h2>Glossário, na ordem em que as palavras aparecem</h2>
+<div class="scroll">
+<table class="gl stack">
+<thead><tr><th>Palavra</th><th>O que é</th><th>Na cozinha</th></tr></thead>
+<tbody id="gl"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="entrevista" style="background:var(--soft)">
+<div class="w quiz">
+<h2>Perguntas de entrevista, para quando terminar o guia</h2>
+<p class="note">Tente responder em voz alta antes de abrir.</p>
+<details><summary>Por que usar mensageria em vez de chamar a API do outro serviço?</summary><p>Para um serviço não depender do outro estar no ar ao mesmo tempo. Picos ficam esperando na fila, e novos interessados entram sem mudar quem publica. Em troca, o resultado chega alguns segundos depois e preciso tratar duplicatas e falhas. Se quem chama precisa da resposta na hora, uso uma chamada direta.</p></details>
+<details><summary>O que acontece se o consumidor cair no meio do processamento?</summary><p>Com ack manual, a mensagem ainda está sem confirmação; quando a conexão cai, o RabbitMQ devolve para a fila e outro consumidor recebe. Se o primeiro já tinha gravado alguma coisa, a reentrega é uma duplicata, por isso o consumidor é idempotente. Com autoAck, a mensagem se perde.</p></details>
+<details><summary>Qual a diferença entre exchange e fila?</summary><p>A exchange só distribui e não guarda nada. A fila guarda até o consumidor confirmar. O produtor publica na exchange com uma routing key e não conhece as filas.</p></details>
+<details><summary>Direct, topic e fanout: quando usar cada um?</summary><p>Direct para etiqueta exata; fanout para mandar a todos; topic quando cada fila escolhe por padrão, como <code>pagamento.*</code>. No projeto usei topic.</p></details>
+<details><summary>O que é prefetch?</summary><p>O máximo de mensagens sem confirmação que cada consumidor segura. Baixo divide melhor e é mais lento; alto é mais rápido, mas concentra trabalho num consumidor e, se ele cair, mais mensagens voltam.</p></details>
+<details><summary>Como garantir que uma mensagem não seja processada duas vezes?</summary><p>Não dá para impedir que ela chegue duas vezes; garanto que o efeito aconteça uma vez só. Gravo o message_id numa tabela de mensagens processadas, na mesma transação da regra de negócio. Se o id já existe, só confirmo e ignoro.</p></details>
+<details><summary>O RabbitMQ garante exactly-once?</summary><p>Não, e nenhum broker garante de ponta a ponta. Uso at-least-once (ack manual, publisher confirms, outbox) com consumidor idempotente.</p></details>
+<details><summary>Como você fez o retry com espera? Por que não devolver direto para a fila?</summary><p>Devolver direto faz a mensagem voltar na hora e vira um loop de falhas. Usei filas de espera de 1, 5 e 30 segundos, com TTL e dead-letter apontando de volta para a fila principal. Depois da terceira falha, a mensagem vai para a fila de erro. Erros permanentes vão direto para lá.</p></details>
+<details><summary>O que é uma dead-letter queue?</summary><p>Uma fila que recebe as mensagens “mortas”: rejeitadas, vencidas pelo TTL ou que estouraram o limite da fila. Serve para não perder a mensagem e poder investigar e reprocessar depois.</p></details>
+<details><summary>O que é o padrão outbox?</summary><p>Resolve o problema de gravar no banco e publicar no broker, que não cabem numa transação só. Gravo o recado numa tabela outbox junto com o dado, e um processo em segundo plano publica e marca como enviado. Pode publicar duas vezes, e o consumidor idempotente resolve.</p></details>
+<details><summary>Como manter a ordem com vários consumidores?</summary><p>A fila sozinha não garante. Ou o sistema é feito para não depender da ordem, ou só um consumidor processa aquele fluxo (single active consumer), ou as mensagens são separadas por chave, como no Kafka.</p></details>
+<details><summary>RabbitMQ ou Kafka?</summary><p>RabbitMQ para trabalho a fazer, com distribuição flexível e mensagem apagada depois. Kafka para um histórico de eventos que vários sistemas leem e releem. No projeto usei os dois.</p></details>
+<details><summary>Por que você não usou MassTransit?</summary><p>Quis aprender o que fica por baixo: filas, ack, retry, outbox. O MassTransit também passou a ter licença paga na versão 9. Num time eu avaliaria usar, e entendendo o mecanismo consigo configurar e investigar problemas melhor.</p></details>
+</div>
+</section>
+
+<section class="band" id="alem">
+<div class="w t">
+<h2>Para ir além</h2>
+<p><b>Vídeo de 2 minutos:</b> <a href="https://www.youtube.com/results?search_query=rabbitmq+in+100+seconds+fireship">“RabbitMQ in 100 Seconds”</a>, do canal Fireship (em inglês, com legenda automática).</p>
+<p><b>Tutoriais oficiais, com código C#:</b> <a href="https://www.rabbitmq.com/tutorials">rabbitmq.com/tutorials</a>. Os tutoriais 1 a 5 cobrem os capítulos 3 a 9 deste guia.</p>
+<p><b>Resumo técnico deste guia, para consulta rápida:</b> <code>docs/teoria-resumo.md</code> no repositório.</p>
+</div>
+</section>
+
+<footer class="band"><div class="w">Guia de estudo do projeto clinica-cobranca, 05/12/2026.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,150):ms));
+
+/* demo do topo: garçom, trilho, cozinheiro */
+const dq=$('#dq'),dqn=$('#dqn'),dw=$('#dw'),dlog=$('#dlog'),dOn=$('#dOn');
+let n=100,q=[101,102],cur=null,fresh=null;n=102;
+function dRender(){const show=q.slice(0,14);dq.innerHTML=show.map(id=>`<span class="chip${id===fresh?' new':''}">#${id}</span>`).join('')+(q.length>14?`<span class="note">+${q.length-14}</span>`:'');dqn.textContent=q.length?`${q.length} esperando`:'fila vazia';dw.textContent=!dOn.checked?'desligado':cur?`preparando a fatura da consulta #${cur}`:'esperando trabalho';fresh=null}
+function produce(){if(q.length>=40)return;q.push(++n);fresh=n;dRender()}
+$('#dAdd').addEventListener('click',()=>{produce();dlog.textContent=`A Api publicou “consulta #${n} finalizada” e já respondeu ao usuário. A mensagem espera na fila.`});
+const prodT=setInterval(produce,2600);
+const consT=setInterval(()=>{if(!dOn.checked)return;if(cur){dlog.textContent=`Fatura da consulta #${cur} criada. A Cobrança manda o ack e o RabbitMQ apaga a mensagem.`;cur=null}else if(q.length){cur=q.shift()}dRender()},1100);
+dOn.addEventListener('change',()=>{if(!dOn.checked){if(cur){q.unshift(cur);dlog.textContent=`A Cobrança desligou no meio da consulta #${cur}. Como ainda não tinha mandado o ack, a mensagem volta para o começo da fila. As novas vão se acumulando.`;cur=null}else dlog.textContent='Cobrança desligada. As consultas finalizadas continuam chegando e esperam na fila.'}else dlog.textContent='Cobrança ligada de novo: ela pega as mensagens da fila, uma por vez, na ordem em que chegaram.';dRender()});
+dRender();
+
+/* glossário */
+const GL=[
+['Serviço','Um programa com uma função, que roda separado dos outros','Um setor: salão, cozinha, bar'],
+['API','Programa que recebe pedidos pela rede e devolve respostas','O garçom que atende a mesa'],
+['Worker','Programa sem tela que fica ligado esperando trabalho','O cozinheiro'],
+['Síncrono','Chamar e esperar a resposta; os dois precisam estar no ar','Garçom parado na porta da cozinha'],
+['Assíncrono','Deixar o recado e seguir; quem recebe processa depois','Pendurar a comanda e voltar ao salão'],
+['HTTP','O protocolo de pedido e resposta da web','Falar direto com o cozinheiro'],
+['Mensageria','Programas conversando por recados guardados num intermediário','O sistema de comandas'],
+['Mensagem','Pacote de dados com uma informação','A comanda'],
+['Produtor / publicar','Quem cria e envia a mensagem','O garçom pendurando a comanda'],
+['Consumidor / consumir','Quem recebe a mensagem e faz o trabalho','O cozinheiro pegando a comanda'],
+['Broker','Programa intermediário que recebe, guarda e entrega mensagens (RabbitMQ)','O sistema de comandas inteiro'],
+['JSON','Formato de texto para dados entre programas','A letra da comanda'],
+['Properties','Etiquetas extras da mensagem: id, tipo','Número e horário da comanda'],
+['Fila / queue','Lista de mensagens esperando, em ordem','O trilho'],
+['FIFO','Primeira a entrar, primeira a sair','A comanda mais antiga sai primeiro'],
+['Durável / persistente','Fila e mensagem que sobrevivem a um reinício','Comandas que não somem se faltar luz'],
+['Exchange','Distribui cada mensagem para as filas certas; não guarda nada','O expedidor'],
+['Routing key','Etiqueta que o produtor escreve na mensagem','O que está escrito na comanda'],
+['Binding','Regra que liga uma fila à exchange','“Bebida vai para o bar”'],
+['Direct / fanout / topic','Tipos de exchange: etiqueta exata, todos, padrão com coringa','Tipos de regra do expedidor'],
+['Evento','Fato que já aconteceu (ConsultaFinalizada)','“A mesa 4 sentou”'],
+['Comando','Ordem para alguém (GerarFatura)','“Faça um bife”'],
+['Microsserviço','Programa pequeno, independente, dono dos seus dados','Setor com despensa própria'],
+['Monólito','Um programa único que faz tudo','Um cozinheiro que faz tudo sozinho'],
+['Schema','Pasta de tabelas dentro do banco','A despensa de cada setor'],
+['Ack','Aviso de “terminei, pode apagar”','Tirar a comanda do trilho quando o prato sai'],
+['Unacked','Entregue mas ainda sem confirmação','Comanda marcada “em preparo”'],
+['Redelivered','Mensagem entregue de novo depois de uma queda','Comanda liberada para outro cozinheiro'],
+['Nack','Aviso de “não deu”','Devolver a comanda'],
+['autoAck','Considera feito no momento da entrega','Comanda no bolso'],
+['Prefetch','Quantas mensagens sem ack cada consumidor segura','Quantas comandas cada cozinheiro pega'],
+['Consumidores concorrentes','Vários consumidores dividindo a mesma fila','Dois cozinheiros no mesmo trilho'],
+['Escalar','Aumentar a capacidade ligando mais cópias','Chamar mais um cozinheiro no rush'],
+['Gateway de pagamento','Serviço externo que cobra o cartão','A maquininha'],
+['Poison message','Mensagem que sempre vai falhar','Pedido de prato que não existe'],
+['Retry','Tentar de novo','Tentar acender o fogão de novo'],
+['TTL','Tempo de vida de uma mensagem numa fila','Validade da comanda'],
+['Dead-letter','Destino de mensagens rejeitadas ou vencidas','Para onde vai a comanda vencida'],
+['Fila de erro','Onde ficam as mensagens que não deram certo','A caixa do gerente'],
+['Idempotente','Fazer duas vezes dá o mesmo resultado que uma','Conferir o caderno antes de cozinhar'],
+['Message_id','Número único de cada mensagem','Número da comanda'],
+['Transação','Grupo de operações no banco: tudo ou nada','Anotar e cobrar no mesmo gesto'],
+['At-least-once','Nunca perde, pode repetir','Melhor dois bifes do que nenhum'],
+['Dual write','Gravar em dois sistemas sem garantia de que os dois aconteçam','Anotar no caixa e esquecer de pendurar'],
+['Outbox','Recado gravado junto com o dado e enviado depois','A página “comandas a pendurar”'],
+['Publisher confirm','O broker confirma ao produtor que recebeu','O expedidor diz “peguei”'],
+['Offset','Posição de leitura no Kafka','A página onde você parou no diário']];
+$('#gl').innerHTML=GL.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+/* fluxo completo */
+const tok=$('#tok'),logEl=$('#log'),btn=$('#go'),chk=$('#rec');
+const P=id=>document.getElementById(id);
+function move(path,col,ms){return new Promise(res=>{const L=path.getTotalLength();tok.style.fill=`var(--${col})`;tok.style.display='';if(reduce){const p=path.getPointAtLength(L);tok.setAttribute('cx',p.x);tok.setAttribute('cy',p.y);setTimeout(res,120);return}const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/ms);const e=k<.5?2*k*k:1-((-2*k+2)**2)/2;const p=path.getPointAtLength(L*e);tok.setAttribute('cx',p.x);tok.setAttribute('cy',p.y);if(k<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)})}
+function log(col,html){const li=document.createElement('li');li.innerHTML=`<i style="background:var(--${col})"></i><span>${html}</span>`;logEl.append(li)}
+function flash(id){const t=P(id);t.classList.add('on');setTimeout(()=>t.classList.remove('on'),reduce?400:1200)}
+let busy=false;
+async function run(){
+ if(busy)return;busy=true;btn.disabled=true;logEl.innerHTML='';
+ log('blue','A Api grava a consulta como finalizada e <b>publica</b> uma mensagem com a etiqueta <b>consulta.finalizada</b> na exchange.');
+ await move(P('pApi'),'blue',900);
+ log('blue','A exchange confere as regras (bindings). Só a fila da Cobrança quer <b>consulta.finalizada</b>, então a mensagem espera lá.');
+ await move(P('pCob'),'blue',1500);
+ flash('ackC');log('green','A Cobrança <b>consome</b> a mensagem, cria a fatura e manda o <b>ack</b>. Só agora o RabbitMQ apaga a mensagem.');
+ await sleep(700);
+ log('amber','A Cobrança agora vira produtora: publica <b>fatura.gerada</b>. Quem quer isso é a fila da Notificação, pela regra <b>fatura.*</b>.');
+ await move(P('pBack'),'amber',1100);await move(P('pNot'),'amber',1400);flash('ackN');await move(P('pMail'),'amber',400);
+ log('amber','A Notificação envia o email “sua fatura foi gerada” e dá ack.');
+ await sleep(500);
+ const rec=chk.checked,c=rec?'red':'green';
+ log(c,rec?'A Cobrança chama o gateway e a resposta é <b>cartão recusado</b>. Não é erro: vira o evento <b>pagamento.recusado</b>.':'A Cobrança chama o gateway e o pagamento é aprovado. Ela publica <b>pagamento.aprovado</b>.');
+ await move(P('pBack'),c,1100);await move(P('pNot'),c,1400);flash('ackN');await move(P('pMail'),c,400);
+ log(c,rec?'A Notificação avisa o paciente que o cartão foi recusado.':'A Notificação envia o recibo do pagamento.');
+ tok.style.display='none';busy=false;btn.disabled=false;
+}
+btn.addEventListener('click',run);
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(run,500)}},{threshold:.5});
+io.observe($('#c13 svg'));
+
+/* topic */
+const BIND=[{q:'cobranca.consulta-finalizada',b:'consulta.finalizada'},{q:'notificacao.eventos',b:'fatura.*'},{q:'notificacao.eventos',b:'pagamento.*'},{q:'financeiro.alertas',b:'*.recusado',ex:1},{q:'auditoria.tudo',b:'#',ex:1}];
+const PRE=['consulta.finalizada','fatura.gerada','pagamento.recusado','consulta.cancelada','pagamento.estorno.parcial'];
+function mt(p,k){if(!p.length)return !k.length;if(p[0]==='#')return mt(p.slice(1),k)||(k.length>0&&mt(p,k.slice(1)));if(!k.length)return false;return (p[0]==='*'||p[0]===k[0])&&mt(p.slice(1),k.slice(1))}
+const rk=$('#rk'),ex=$('#ex');
+function route(){
+ const k=rk.value.trim();const list=BIND.filter(b=>ex.checked||!b.ex);
+ const rows=list.map(b=>({...b,ok:k!==''&&mt(b.b.split('.'),k.split('.'))}));
+ $('#bind').innerHTML=rows.map(r=>`<tr class="${r.ok?'hit':''}"><td>${r.q}</td><td><code>${r.b}</code></td><td>${r.ok?'recebe':'não recebe'}</td></tr>`).join('');
+ const qs=[...new Set(rows.filter(r=>r.ok).map(r=>r.q))];
+ $('#res').textContent=!k?'Escreva uma etiqueta.':qs.length?`A mensagem vai para ${qs.length} fila${qs.length>1?'s':''}: ${qs.join(', ')}.`:'Nenhuma regra serve: a exchange joga a mensagem fora, sem avisar.';
+}
+$('#presets').innerHTML=PRE.map(p=>`<button class="pill" data-k="${p}">${p}</button>`).join('');
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rk.value=b.dataset.k;route()}});
+rk.addEventListener('input',route);ex.addEventListener('change',route);
+route();
+
+/* simulador de ack */
+let S,auto=false;
+const pfSel=$('#pf');
+const pf=()=>+pfSel.value;
+function deliver(){if(auto){S.un.push(...S.ready.splice(0))}else{while(S.un.length<pf()&&S.ready.length)S.un.push(S.ready.shift())}}
+const chips=a=>a.length?a.map(m=>`<span class="chip${m.re?' re':''}">#${m.id}${m.re?' de novo':''}</span>`).join(''):'<span class="none">vazio</span>';
+function draw(m){$('#qReady').innerHTML=chips(S.ready);$('#qUn').innerHTML=chips(S.un);$('#qDone').innerHTML=chips(S.done);$('#qLost').innerHTML=chips(S.lost);$('#lblUn').textContent=auto?'Com o consumidor (o RabbitMQ já apagou)':'Com o consumidor, sem ack';pfSel.disabled=auto;if(m)$('#msg').textContent=m}
+function reset(){S={ready:[1,2,3,4,5,6].map(id=>({id,re:false})),un:[],done:[],lost:[]};deliver();draw(auto?'Com autoAck, o RabbitMQ entregou as seis de uma vez e já apagou todas da fila dele.':`Seis mensagens. O RabbitMQ entregou ${S.un.length} ao consumidor (prefetch ${pf()}) e guarda o resto até chegar ack.`)}
+$('#bProc').addEventListener('click',()=>{deliver();if(!S.un.length){draw('Acabaram as mensagens. Clique em Recomeçar.');return}const m=S.un.shift();S.done.push(m);deliver();draw(auto?`#${m.id} processada. Com autoAck não tem ack: o RabbitMQ já tinha apagado na entrega.`:`#${m.id} processada e confirmada com ack. O RabbitMQ apaga e entrega a próxima.`+(m.re?' Ela era uma reentrega: se o consumidor anterior já tivesse criado a fatura, aqui sairia uma duplicata (capítulo 11).':''))});
+$('#bCrash').addEventListener('click',()=>{const n=S.un.length;if(!n){draw('O consumidor caiu sem nada em mãos. Nada se perde.');return}if(auto){S.lost.push(...S.un.splice(0));draw(`O programa caiu com ${n} mensagens na mão. O RabbitMQ já tinha apagado: perdidas para sempre.`)}else{S.ready.unshift(...S.un.splice(0).map(m=>({...m,re:true})));draw(`O consumidor caiu com ${n} mensagens sem ack. O RabbitMQ devolve todas para a fila, marcadas como reentregues. Nenhuma se perdeu.`)}});
+$('#bReset').addEventListener('click',reset);
+pfSel.addEventListener('change',reset);
+document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{auto=r.value==='auto'&&r.checked;reset()}));
+reset();
+}
+</script>
+</body>
+</html>
